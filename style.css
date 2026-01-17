@@ -1,0 +1,340 @@
+:root{
+  --bg:#070812;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.68);
+  --shadow: 0 22px 90px rgba(0,0,0,.60);
+  --r:24px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92vw);margin:0 auto;padding:22px 0 70px}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}
+.bg .orb{position:absolute;border-radius:999px;filter:blur(70px);opacity:.55}
+.bg .o1{width:900px;height:900px;left:-320px;top:-320px;background:radial-gradient(circle at 30% 30%, rgba(124,240,255,.95), rgba(124,240,255,0) 60%)}
+.bg .o2{width:950px;height:950px;right:-360px;bottom:-360px;background:radial-gradient(circle at 40% 40%, rgba(190,120,255,.95), rgba(190,120,255,0) 60%)}
+.bg .o3{width:720px;height:720px;left:42%;top:18%;opacity:.35;background:radial-gradient(circle at 40% 40%, rgba(255,170,120,.9), rgba(255,170,120,0) 60%)}
+.bg .grid{
+  position:absolute;inset:-20%;
+  background:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+  transform:skewY(-8deg);
+  opacity:.15;
+}
+.bg .grain{
+  position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(10,10,18,.78), rgba(10,10,18,.35));
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.navIn{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font-weight:1000;letter-spacing:.2px}
+.logo{
+  width:34px;height:34px;border-radius:14px;
+  background: conic-gradient(from 180deg, rgba(124,240,255,.9), rgba(190,120,255,.9), rgba(255,170,120,.9), rgba(124,240,255,.9));
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.10);
+}
+.links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.link{
+  padding:10px 12px;border-radius:14px;
+  border:1px solid transparent;
+  color:rgba(255,255,255,.78);
+  font-weight:900;font-size:13px;
+}
+.link:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.link.active{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.92)}
+.pillCount{
+  margin-left:6px;display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:22px;padding:0 8px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.18);
+  font-size:12px;font-weight:1000;color:rgba(255,255,255,.92);
+}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 14px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  font-weight:1000;
+  transition:.15s ease;
+}
+.btn.primary{background: rgba(255,255,255,.14)}
+.btn.ghost{background: rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-1px)}
+.smallBtn{
+  padding:9px 12px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.10);
+  font-weight:1000;
+}
+
+/* hero */
+.hero{
+  margin-top:18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  position:relative;
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:-80px;
+  background: radial-gradient(circle at 20% 10%, rgba(124,240,255,.25), transparent 50%),
+              radial-gradient(circle at 90% 40%, rgba(190,120,255,.22), transparent 50%),
+              radial-gradient(circle at 50% 90%, rgba(255,170,120,.20), transparent 55%);
+  filter: blur(18px);
+}
+.heroIn{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+@media(max-width:980px){.heroIn{grid-template-columns:1fr}}
+
+.pill{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:8px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.18);
+  font-weight:1000;font-size:12px;color:rgba(255,255,255,.80);
+}
+.hTitle{
+  margin-top:12px;
+  font-family:"Space Grotesk", Inter, system-ui, sans-serif;
+  font-size: 44px;
+  font-weight: 1000;
+  letter-spacing:-.6px;
+  line-height:1.05;
+}
+@media(max-width:980px){.hTitle{font-size:34px}}
+.hSub{margin-top:10px;color:var(--muted);font-weight:800;line-height:1.5}
+.hBtns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+.sectionTop{margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.sectionTop h2{font-family:"Space Grotesk";font-size:22px;font-weight:1000;margin:0}
+.muted{margin:6px 0 0;color:var(--muted);font-weight:800}
+
+/* grid cards */
+.grid3{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:980px){.grid3{grid-template-columns:1fr}}
+.card{
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: var(--r);
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  transition:.25s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.thumb{display:block}
+.thumb img{width:100%;height:240px;object-fit:cover}
+.meta{padding:14px}
+.meta h3{margin:0;font-size:16px;font-weight:1000;line-height:1.2}
+.meta p{margin:6px 0 0;font-size:12px;font-weight:900;color:rgba(255,255,255,.66)}
+.priceRow{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.money{font-family:"Space Grotesk";font-weight:1000}
+
+/* ✅ image safe fallback look */
+.imgBox{
+  width:100%;
+  height:240px;
+  background: rgba(0,0,0,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(255,255,255,.70);
+  font-weight:1000;
+}
+
+/* checkout layout */
+.checkoutGrid{margin-top:14px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+@media(max-width:980px){.checkoutGrid{grid-template-columns:1fr}}
+
+.field{display:block;margin-top:10px}
+.field span{display:block;margin-bottom:6px;font-size:12px;font-weight:1000;color:rgba(255,255,255,.70)}
+.input{
+  width:100%;
+  padding:12px 12px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.20);
+  color: rgba(255,255,255,.92);
+  outline:none;
+  font-weight:900;
+}
+
+.payGrid{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:980px){.payGrid{grid-template-columns:1fr}}
+.payBrand{
+  text-align:left;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 12px;
+  cursor:pointer;
+  box-shadow: var(--shadow);
+  transition:.15s ease;
+  position:relative;
+  overflow:hidden;
+}
+.payBrand:hover{transform:translateY(-2px)}
+.payBrand.active{
+  outline:2px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.10);
+}
+.payBrand::before{
+  content:"";
+  position:absolute; inset:-2px;
+  background: radial-gradient(circle at 20% 10%,
+    rgba(124,240,255,.18),
+    rgba(190,120,255,.12),
+    rgba(255,170,120,.10),
+    rgba(0,0,0,0) 60%);
+  opacity:0;
+  transition:.25s ease;
+  pointer-events:none;
+}
+.payBrand:hover::before{opacity:1}
+
+.payRow{display:flex;align-items:center;gap:10px}
+.payText{flex:1}
+.payText b{display:block;font-size:16px;font-weight:1000}
+.payText span{display:block;margin-top:4px;font-size:12px;font-weight:900;color:rgba(255,255,255,.66)}
+.payBrand i{
+  font-style:normal;font-size:12px;font-weight:1000;
+  padding:7px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  color: rgba(255,255,255,.82);
+}
+
+/* reliable “logo badges” (no images) */
+.payIcon{
+  width:72px;height:48px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:1000;letter-spacing:.6px;
+}
+.payIcon.upi{background: linear-gradient(135deg, rgba(124,240,255,.18), rgba(0,0,0,.18))}
+.payIcon.gpay{background: linear-gradient(135deg, rgba(190,120,255,.18), rgba(0,0,0,.18))}
+.payIcon.phonepe{background: linear-gradient(135deg, rgba(255,170,120,.18), rgba(0,0,0,.18))}
+.payIcon.paypal{background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(0,0,0,.18))}
+
+.payIconRow{
+  width:72px;height:48px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;
+  padding:6px;
+}
+.mini{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:28px;min-width:42px;padding:0 10px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  font-weight:1000;font-size:11px;
+}
+.mini.mc{background: rgba(190,120,255,.12)}
+.mini.rupay{background: rgba(124,240,255,.12)}
+
+.secureStrip{
+  margin-top:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border-radius: 22px;
+  padding: 12px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.ssLeft{display:flex;gap:10px;align-items:center}
+.ssBadge{
+  padding:10px 12px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+  font-weight:1000;
+}
+.ssText b{display:block;font-weight:1000}
+.ssText span{display:block;margin-top:3px;color:var(--muted);font-weight:900;font-size:12px}
+.ssRight{display:flex;gap:8px;flex-wrap:wrap}
+.chip2{
+  padding:9px 10px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  font-weight:1000;font-size:12px;color:rgba(255,255,255,.85);
+}
+
+/* receipt side */
+.receiptSide{padding:14px;position:sticky;top:96px}
+@media(max-width:980px){.receiptSide{position:static}}
+.rsTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rsTitle{font-family:"Space Grotesk";font-weight:1000;font-size:18px}
+.rsStamp{
+  font-weight:1000;letter-spacing:2px;
+  padding:10px 12px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  transform: rotate(-6deg);
+  opacity:.85;
+}
+.rsLines{margin-top:12px;display:grid;gap:10px}
+.line{display:flex;justify-content:space-between;gap:10px;font-weight:900;color:rgba(255,255,255,.78)}
+.line b{color:rgba(255,255,255,.92)}
+.line.total{font-family:"Space Grotesk";font-size:20px}
+.divider{margin:12px 0;border-top:1px dashed rgba(255,255,255,.18)}
+
+/* footer */
+.footer{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10)}
+.footerIn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fMuted{color:var(--muted);font-weight:900;font-size:13px}
+.fRight{display:flex;gap:10px;flex-wrap:wrap}
+.fRight a{
+  padding:10px 12px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  font-weight:900;font-size:13px;
+}
+.fRight a:hover{background: rgba(255,255,255,.10)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  padding:10px 14px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.55);
+  color:rgba(255,255,255,.92);
+  font-weight:1000;
+  opacity:0;pointer-events:none;
+  transition:.2s ease;
+}
+.toast.show{opacity:1}
+
+

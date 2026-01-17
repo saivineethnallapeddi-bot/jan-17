@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NOVA Mart • Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="shop">
+
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="grid"></div><div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap navIn">
+      <a class="brand" href="index.html"><span class="logo"></span> NOVA Mart</a>
+
+      <nav class="links">
+        <a class="link" data-nav="home" href="index.html">Home</a>
+        <a class="link" data-nav="shop" href="shop.html">Shop</a>
+        <a class="link" data-nav="cart" href="cart.html">Cart <span class="pillCount" data-cart-count>0</span></a>
+        <a class="link" data-nav="checkout" href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="sectionTop">
+      <div>
+        <h2>Shop</h2>
+        <div class="muted">Search • Filter • Sort</div>
+      </div>
+
+      <div class="controls">
+        <input class="input" data-search placeholder="Search products…">
+        <select class="select" data-filter>
+          <option value="all">All categories</option>
+          <option value="watch">Watch</option>
+          <option value="audio">Audio</option>
+          <option value="bag">Bag</option>
+          <option value="accessory">Accessory</option>
+        </select>
+        <select class="select" data-sort>
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low</option>
+          <option value="high">Price: High</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid3" data-shop-grid></section>
+
+    <footer class="footer">
+      <div class="footerIn">
+        <div class="fMuted">© <span id="year"></span> NOVA Mart</div>
+        <div class="fRight">
+          <a href="index.html">Home</a>
+          <a href="cart.html">Cart</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NOVA Mart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#070812; --text:rgba(255,255,255,.92); --muted:rgba(255,255,255,.68);
+      --shadow:0 22px 90px rgba(0,0,0,.60); --r:24px;
+      --c-glow: rgba(124,240,255,.55);
+      --c-glow2: rgba(190,120,255,.45);
+      --c-hot: rgba(255,170,120,.25);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1200px,92vw);margin:0 auto;padding:18px 0 70px}
+
+    @media (hover:hover) and (pointer:fine){
+      body{ cursor:none; }
+      a,button,input,select,textarea{ cursor:none; }
+    }
+
+    /* Background */
+    .bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+    .orb{position:absolute;border-radius:999px;filter:blur(70px);opacity:.55}
+    .o1{width:920px;height:920px;left:-340px;top:-340px;background:radial-gradient(circle at 30% 30%, rgba(124,240,255,.95), transparent 60%)}
+    .o2{width:980px;height:980px;right:-380px;bottom:-380px;background:radial-gradient(circle at 40% 40%, rgba(190,120,255,.95), transparent 60%)}
+    .o3{width:760px;height:760px;left:42%;top:18%;opacity:.35;background:radial-gradient(circle at 40% 40%, rgba(255,170,120,.9), transparent 60%)}
+    .grid{position:absolute;inset:-20%;
+      background:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+               linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size:84px 84px; transform:skewY(-8deg); opacity:.14;}
+    .grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+      background:linear-gradient(to bottom, rgba(10,10,18,.80), rgba(10,10,18,.35));
+      border-bottom:1px solid rgba(255,255,255,.08);}
+    .navIn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:1000;letter-spacing:.2px;cursor:pointer;user-select:none}
+    .logo{width:34px;height:34px;border-radius:14px;
+      background:conic-gradient(from 180deg, rgba(124,240,255,.9), rgba(190,120,255,.9), rgba(255,170,120,.9), rgba(124,240,255,.9));
+      border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+    .links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .link{padding:10px 12px;border-radius:14px;border:1px solid transparent;color:rgba(255,255,255,.78);font-weight:900;font-size:13px;cursor:pointer;user-select:none}
+    .link:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+    .link.active{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.92)}
+    .pillCount{margin-left:6px;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18);font-size:12px;font-weight:1000}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);font-weight:1000;transition:.15s ease;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg, rgba(124,240,255,.20), rgba(190,120,255,.18));border-color:rgba(255,255,255,.16)}
+    .btn.ghost{background:rgba(0,0,0,.18)}
+    .btn:hover{transform:translateY(-1px)}
+    .smallBtn{padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.10);font-weight:1000;cursor:pointer}
+
+    /* Sections */
+    .sectionTop{margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap}
+    .sectionTop h2{font-family:"Space Grotesk";font-size:22px;font-weight:1000;margin:0}
+    .muted{margin:6px 0 0;color:var(--muted);font-weight:800}
+
+    /* Cards */
+    .grid3{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:980px){.grid3{grid-template-columns:1fr}}
+    .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:.25s ease;position:relative;transform-style:preserve-3d}
+    .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18)}
+    .card::after{
+      content:""; position:absolute; inset:-1px;
+      background:radial-gradient(800px 220px at var(--mx,50%) var(--my,0%), rgba(255,255,255,.16), transparent 55%);
+      opacity:0; transition:.25s ease; pointer-events:none;
+    }
+    .card:hover::after{opacity:1}
+    .thumb img{width:100%;height:240px;object-fit:cover}
+    .meta{padding:14px}
+    .meta h3{margin:0;font-size:16px;font-weight:1000;line-height:1.2}
+    .meta p{margin:6px 0 0;font-size:12px;font-weight:900;color:rgba(255,255,255,.66)}
+    .priceRow{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .money{font-family:"Space Grotesk";font-weight:1000;white-space:nowrap}
+
+    /* ===== VIDEO HERO + SLIDER ===== */
+    .videoHero{
+      position:relative;margin-top:18px;border-radius:28px;overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);
+      min-height:540px;background:rgba(255,255,255,.04);
+    }
+    .vbg,.vFallback{
+      position:absolute; inset:0; z-index:0;
+      width:100%; height:100%; object-fit:cover;
+    }
+    .vbg{ filter:saturate(1.2) contrast(1.1) brightness(.72); transform:scale(1.05); }
+    .vFallback{ display:none; filter:saturate(1.2) contrast(1.1) brightness(.78); transform:scale(1.02); }
+    .vOverlay{
+      position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124,240,255,.18), transparent 45%),
+        radial-gradient(circle at 80% 40%, rgba(190,120,255,.16), transparent 50%),
+        linear-gradient(180deg, rgba(7,8,18,.15), rgba(7,8,18,.90));
+    }
+    .vContent{
+      position:relative; z-index:2; padding:18px;
+      display:grid; grid-template-columns: 1.05fr .95fr;
+      gap:14px; align-items:end;
+    }
+    @media(max-width:980px){.vContent{grid-template-columns:1fr;align-items:start}}
+
+    .heroCard{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      border-radius:24px;padding:16px;
+      backdrop-filter: blur(12px);
+    }
+    .heroTitle{
+      font-family:"Space Grotesk";
+      font-size:44px;font-weight:1000;margin:0;line-height:1.05;
+    }
+    @media(max-width:980px){.heroTitle{font-size:34px}}
+    .heroSub{margin-top:10px;color:rgba(255,255,255,.75);font-weight:800;line-height:1.55}
+    .heroBtns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+    .sliderBox{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      border-radius:24px;overflow:hidden;
+      min-height:320px;position:relative;
+      backdrop-filter: blur(10px);
+    }
+    .slideImg{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      opacity:0; transform:scale(1.02);
+      transition:opacity .7s ease, transform .9s ease;
+    }
+    .slideImg.show{opacity:1; transform:scale(1.00)}
+    .slideBadge{
+      position:absolute; left:14px; top:14px; z-index:2;
+      padding:9px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.28);
+      font-weight:1000;font-size:12px;
+    }
+
+    /* Product page */
+    .productGrid{margin-top:14px;display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+    @media(max-width:980px){.productGrid{grid-template-columns:1fr}}
+    .gallery{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.06);box-shadow:var(--shadow)}
+    .gallery img{width:100%;height:520px;object-fit:cover}
+    .pPanel{border:1px solid rgba(255,255,255,.12);border-radius:var(--r);background:rgba(255,255,255,.06);padding:16px;box-shadow:var(--shadow)}
+    .badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);
+      font-weight:1000;font-size:12px;color:rgba(255,255,255,.84)}
+    .pTitle{margin-top:10px;font-family:"Space Grotesk";font-size:30px;font-weight:1000}
+    .pDesc{margin-top:10px;color:var(--muted);font-weight:800;line-height:1.55}
+    .bigPrice{margin-top:14px;font-family:"Space Grotesk";font-size:34px;font-weight:1000}
+    .buyRow{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .qty{display:flex;gap:8px;align-items:center}
+    .qty button{width:38px;height:38px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);color:#fff;font-weight:1000;cursor:pointer}
+    .qty input{width:64px;text-align:center;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);color:#fff;padding:10px;font-weight:1000}
+
+    /* Cart */
+    .cartGrid{margin-top:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:14px;align-items:start}
+    @media(max-width:980px){.cartGrid{grid-template-columns:1fr}}
+    .cartItem{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:var(--r);padding:12px;
+      display:grid;grid-template-columns:140px 1fr 160px;gap:14px;align-items:center;box-shadow:var(--shadow);margin-bottom:12px}
+    @media(max-width:980px){.cartItem{grid-template-columns:1fr}}
+    .cImg img{width:100%;height:130px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.10)}
+    .cTitle{font-weight:1000}
+    .cMeta{margin-top:6px;font-size:12px;font-weight:900;color:rgba(255,255,255,.66)}
+    .cRight{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    @media(max-width:980px){.cRight{align-items:flex-start}}
+    .remove{padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);color:#fff;font-weight:1000;cursor:pointer;width:max-content}
+
+    /* Checkout */
+    .checkoutGrid{margin-top:14px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+    @media(max-width:980px){.checkoutGrid{grid-template-columns:1fr}}
+    .field{display:block;margin-top:10px}
+    .field span{display:block;margin-bottom:6px;font-size:12px;font-weight:1000;color:rgba(255,255,255,.70)}
+    .input,.select{width:100%;padding:12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.20);color:rgba(255,255,255,.92);outline:none;font-weight:900}
+    .payGrid{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    @media(max-width:980px){.payGrid{grid-template-columns:1fr}}
+    .payBrand{text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:18px;padding:12px;cursor:pointer;
+      box-shadow:var(--shadow);transition:.15s ease;position:relative;overflow:hidden}
+    .payBrand:hover{transform:translateY(-2px)}
+    .payBrand.active{outline:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10)}
+    .payRow{display:flex;align-items:center;gap:10px}
+    .payText{flex:1}
+    .payText b{display:block;font-size:16px;font-weight:1000}
+    .payText span{display:block;margin-top:4px;font-size:12px;font-weight:900;color:rgba(255,255,255,.66)}
+    .payBrand i{font-style:normal;font-size:12px;font-weight:1000;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);color:rgba(255,255,255,.82)}
+    .paySvg{width:72px;height:48px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.18);
+      display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .paySvg svg{width:88px;height:44px;display:block}
+
+    .receiptSide{padding:14px;position:sticky;top:96px}
+    @media(max-width:980px){.receiptSide{position:static}}
+    .line{display:flex;justify-content:space-between;gap:10px;font-weight:900;color:rgba(255,255,255,.78)}
+    .line b{color:rgba(255,255,255,.92)}
+    .line.total{font-family:"Space Grotesk";font-size:20px}
+    .divider{margin:12px 0;border-top:1px dashed rgba(255,255,255,.18)}
+
+    /* views */
+    section[data-view]{display:none}
+    section[data-view].show{display:block}
+
+    /* footer */
+    .footer{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10)}
+    .footerIn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+    .fMuted{color:var(--muted);font-weight:900;font-size:13px}
+    .fRight{display:flex;gap:10px;flex-wrap:wrap}
+    .fRight a{padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);font-weight:900;font-size:13px}
+
+    /* toast */
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.55);color:rgba(255,255,255,.92);font-weight:1000;opacity:0;pointer-events:none;transition:.2s ease;z-index:9998}
+    .toast.show{opacity:1}
+
+    /* Quick View Modal */
+    .modal{
+      position:fixed; inset:0; z-index:9980;
+      display:none; place-items:center;
+      background:rgba(0,0,0,.60);
+      backdrop-filter: blur(10px);
+    }
+    .modal.show{display:grid}
+    .modalCard{
+      width:min(980px,92vw);
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      box-shadow:0 30px 120px rgba(0,0,0,.65);
+      overflow:hidden; position:relative;
+    }
+    .modalClose{
+      position:absolute; right:16px; top:16px;
+      width:42px; height:42px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.28);
+      color:#fff; font-weight:1000;
+      cursor:pointer; z-index:3;
+    }
+    .modalIn{display:grid;grid-template-columns:1.05fr .95fr}
+    @media(max-width:980px){.modalIn{grid-template-columns:1fr}}
+    .modalImg img{width:100%;height:520px;object-fit:cover}
+    .modalSide{padding:16px}
+
+    /* Glow Cursor */
+    .cursorDot,.cursorRing,.cursorAura{
+      position:fixed;left:0;top:0;z-index:9999;
+      pointer-events:none;transform:translate(-50%,-50%);
+      mix-blend-mode:screen;
+    }
+    .cursorDot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 18px rgba(255,255,255,.25)}
+    .cursorRing{
+      width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+      background:radial-gradient(circle, rgba(124,240,255,.14), transparent 58%);
+      backdrop-filter: blur(6px);
+      transition: width .12s ease, height .12s ease, border-color .12s ease, opacity .12s ease;
+      opacity:.95;
+    }
+    .cursorAura{
+      width:160px;height:160px;border-radius:999px;
+      background:radial-gradient(circle at 35% 35%, var(--c-glow), transparent 55%),
+                radial-gradient(circle at 65% 65%, var(--c-glow2), transparent 58%);
+      filter: blur(18px);
+      opacity:.65;
+    }
+    .cursorRing.hover{width:54px;height:54px;border-color:rgba(190,120,255,.35)}
+    .cursorRing.down{
+      width:64px;height:64px;border-color:rgba(255,255,255,.35);
+      background:radial-gradient(circle, rgba(255,170,120,.20), transparent 62%);
+    }
+    @media (hover:none){
+      .cursorDot,.cursorRing,.cursorAura{ display:none !important; }
+      body{ cursor:auto !important; }
+    }
+
+    /* ===== WOW PACK: Loader + Reveal + Skeleton + Wishlist ===== */
+    #preloader{
+      position:fixed; inset:0; z-index:99999;
+      display:grid; place-items:center;
+      background:radial-gradient(circle at 30% 20%, rgba(124,240,255,.12), transparent 40%),
+               radial-gradient(circle at 70% 60%, rgba(190,120,255,.12), transparent 45%),
+               #070812;
+    }
+    .loaderCard{
+      width:min(560px,92vw);
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      box-shadow:0 30px 120px rgba(0,0,0,.65);
+      padding:18px;
+      text-align:center;
+    }
+    .loaderLogo{
+      width:56px;height:56px;border-radius:22px;margin:0 auto 10px;
+      background:conic-gradient(from 180deg, rgba(124,240,255,.9), rgba(190,120,255,.9), rgba(255,170,120,.9), rgba(124,240,255,.9));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 14px 60px rgba(0,0,0,.5);
+    }
+    .loaderTitle{
+      font-family:"Space Grotesk";
+      font-size:22px;font-weight:1000;margin:0;
+    }
+    .loaderBar{
+      margin:14px auto 6px;
+      width:100%; height:10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+    .loaderBar > i{
+      display:block; height:100%; width:40%;
+      background:linear-gradient(90deg, rgba(124,240,255,.35), rgba(190,120,255,.35));
+      border-radius:999px;
+      animation:loadmove 1.2s ease-in-out infinite;
+    }
+    @keyframes loadmove{
+      0%{transform:translateX(-110%)}
+      50%{transform:translateX(60%)}
+      100%{transform:translateX(220%)}
+    }
+    .loaderHint{color:rgba(255,255,255,.70);font-weight:900;font-size:13px;margin:0}
+
+    body.ready main{ animation:pageIn .45s ease both; }
+    @keyframes pageIn{ from{opacity:.0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+    .reveal{opacity:0; transform:translateY(14px); transition:.6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    .skel{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      border-radius:var(--r);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .skel .ph{
+      height:240px;
+      background:linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.10), rgba(255,255,255,.05));
+      background-size:200% 100%;
+      animation:shimmer 1.2s ease-in-out infinite;
+    }
+    .skel .lines{padding:14px}
+    .skel .ln{
+      height:12px; border-radius:999px; margin:10px 0;
+      background:linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.10), rgba(255,255,255,.05));
+      background-size:200% 100%;
+      animation:shimmer 1.2s ease-in-out infinite;
+    }
+    .skel .ln.sm{width:55%}
+    .skel .ln.md{width:78%}
+    @keyframes shimmer{
+      0%{background-position:0% 0}
+      100%{background-position:200% 0}
+    }
+
+    .heartBtn{
+      width:38px;height:38px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18);
+      color:rgba(255,255,255,.88);
+      font-weight:1000; cursor:pointer;
+    }
+    .heartBtn.active{
+      background:linear-gradient(135deg, rgba(255,80,160,.18), rgba(190,120,255,.18));
+      border-color:rgba(255,255,255,.18);
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      font-weight:900;font-size:12px;color:rgba(255,255,255,.80);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div id="preloader">
+    <div class="loaderCard">
+      <div class="loaderLogo"></div>
+      <p class="loaderTitle">NOVA Mart</p>
+      <div class="loaderBar"><i></i></div>
+      <p class="loaderHint">Loading premium experience…</p>
+    </div>
+  </div>
+
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="grid"></div><div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap navIn">
+      <div class="brand" onclick="go('home')"><span class="logo"></span> NOVA Mart</div>
+      <nav class="links">
+        <div class="link active" data-tab="home" onclick="go('home')">Home</div>
+        <div class="link" data-tab="shop" onclick="go('shop')">Shop</div>
+        <div class="link" data-tab="cart" onclick="go('cart')">Cart <span class="pillCount" id="cartCount">0</span></div>
+        <div class="link" data-tab="shop" onclick="go('shop')">Wishlist <span class="pillCount" id="wishCount">0</span></div>
+        <div class="link" data-tab="checkout" onclick="go('checkout')">Checkout</div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HOME -->
+    <section data-view="home" class="show">
+      <div class="videoHero" id="hero">
+        <video class="vbg" id="heroVideo" autoplay muted loop playsinline></video>
+        <img class="vFallback" id="heroFallback" alt="Hero background"/>
+        <div class="vOverlay"></div>
+
+        <div class="vContent">
+          <div class="heroCard">
+            <h1 class="heroTitle">NOVA Mart</h1>
+            <div class="heroSub" id="heroLine">Featured • price • brand</div>
+            <div class="heroBtns">
+              <button class="btn primary" onclick="go('shop')">Shop now</button>
+              <button class="btn ghost" onclick="openProduct(window.__heroId || 'w1')">View product</button>
+            </div>
+          </div>
+
+          <div class="sliderBox">
+            <div class="slideBadge" id="slideBadge">Featured</div>
+            <img class="slideImg show" id="slideA" alt="slide">
+            <img class="slideImg" id="slideB" alt="slide">
+          </div>
+        </div>
+      </div>
+
+      <div class="sectionTop reveal">
+        <div>
+          <h2>Top picks</h2>
+          <div class="muted">Click image → Quick View</div>
+        </div>
+        <button class="btn ghost" onclick="go('shop')">View all →</button>
+      </div>
+
+      <div class="grid3" id="homeGrid"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section data-view="shop">
+      <div class="sectionTop reveal">
+        <div>
+          <h2>Shop</h2>
+          <div class="muted">Search • Filter • Sort</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input class="select" id="q" placeholder="Search products…">
+          <select class="select" id="cat">
+            <option value="all">All categories</option>
+            <option value="watch">Watch</option>
+            <option value="audio">Audio</option>
+            <option value="bag">Bag</option>
+            <option value="accessory">Accessory</option>
+          </select>
+          <select class="select" id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low</option>
+            <option value="high">Price: High</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" id="shopGrid"></div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section data-view="product">
+      <div class="sectionTop reveal">
+        <div>
+          <h2>Product</h2>
+          <div class="muted">Brand + Rate visible</div>
+        </div>
+        <button class="btn ghost" onclick="go('shop')">← Back to shop</button>
+      </div>
+      <div id="productHolder"></div>
+    </section>
+
+    <!-- CART -->
+    <section data-view="cart">
+      <div class="sectionTop reveal">
+        <div>
+          <h2>Your cart</h2>
+          <div class="muted">Quantity + totals</div>
+        </div>
+        <button class="btn ghost" onclick="go('shop')">← Continue shopping</button>
+      </div>
+
+      <div class="cartGrid">
+        <div id="cartList"></div>
+
+        <aside class="card reveal" style="padding:14px">
+          <h3 style="margin:0">Order summary</h3>
+          <div style="margin-top:10px;display:grid;gap:10px">
+            <div class="line"><span>Subtotal</span><b id="sub">₹0</b></div>
+            <div class="line total"><span>Total</span><b id="tot">₹0</b></div>
+          </div>
+          <button class="btn primary" style="width:100%;margin-top:12px" onclick="go('checkout')">Checkout</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section data-view="checkout">
+      <div class="sectionTop reveal">
+        <div>
+          <h2>Checkout</h2>
+          <div class="muted">Payment UI (demo)</div>
+        </div>
+        <button class="btn ghost" onclick="go('cart')">← Back to cart</button>
+      </div>
+
+      <div class="checkoutGrid">
+        <form class="card reveal" style="padding:14px" onsubmit="payDemo(event)">
+          <h3 style="margin:0">Shipping</h3>
+          <label class="field"><span>Full name</span><input class="input" required></label>
+          <label class="field"><span>Phone</span><input class="input" required></label>
+          <label class="field"><span>Email</span><input class="input" type="email" required></label>
+          <label class="field"><span>Address</span><input class="input" required></label>
+
+          <h3 style="margin-top:14px">Payment method</h3>
+
+          <div class="payGrid" id="payGrid">
+            <button type="button" class="payBrand active" data-pay="UPI" onclick="pickPay(this)">
+              <div class="payRow">
+                <div class="paySvg">
+                  <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="u" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#7cf0ff"/><stop offset="1" stop-color="#be78ff"/></linearGradient></defs>
+                    <rect x="10" y="16" width="220" height="88" rx="22" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/>
+                    <text x="55" y="78" font-size="44" font-family="Arial" font-weight="900" fill="url(#u)">UPI</text>
+                  </svg>
+                </div>
+                <div class="payText"><b>UPI</b><span>GPay • PhonePe • Paytm</span></div>
+                <i>Best</i>
+              </div>
+            </button>
+
+            <button type="button" class="payBrand" data-pay="Card" onclick="pickPay(this)">
+              <div class="payRow">
+                <div class="paySvg">
+                  <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="16" width="220" height="88" rx="22" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/>
+                    <text x="34" y="70" font-size="32" font-family="Arial" font-weight="900" fill="rgba(255,255,255,.85)">VISA</text>
+                    <circle cx="150" cy="62" r="18" fill="#FF5F00"/>
+                    <circle cx="168" cy="62" r="18" fill="#EB001B" opacity=".85"/>
+                    <circle cx="132" cy="62" r="18" fill="#F79E1B" opacity=".85"/>
+                  </svg>
+                </div>
+                <div class="payText"><b>Card</b><span>Visa • Mastercard • RuPay</span></div>
+                <i>Secure</i>
+              </div>
+            </button>
+
+            <button type="button" class="payBrand" data-pay="PayPal" onclick="pickPay(this)">
+              <div class="payRow">
+                <div class="paySvg">
+                  <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="16" width="220" height="88" rx="22" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/>
+                    <text x="92" y="72" font-size="34" font-family="Arial" font-weight="900" fill="rgba(255,255,255,.85)">PayPal</text>
+                  </svg>
+                </div>
+                <div class="payText"><b>PayPal</b><span>International (Demo)</span></div>
+                <i>Global</i>
+              </div>
+            </button>
+
+            <button type="button" class="payBrand" data-pay="COD" onclick="pickPay(this)">
+              <div class="payRow">
+                <div class="paySvg">
+                  <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="16" width="220" height="88" rx="22" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/>
+                    <text x="64" y="72" font-size="40" font-family="Arial" font-weight="900" fill="rgba(255,255,255,.88)">COD</text>
+                  </svg>
+                </div>
+                <div class="payText"><b>Cash on Delivery</b><span>Pay at door (Demo)</span></div>
+                <i>Easy</i>
+              </div>
+            </button>
+          </div>
+
+          <input type="hidden" id="payMode" value="UPI">
+          <button class="btn primary" style="width:100%;margin-top:12px" type="submit">Pay & Place order (Demo)</button>
+        </form>
+
+        <aside class="card receiptSide reveal">
+          <div class="line"><span>Items</span><b id="items2">0</b></div>
+          <div class="line"><span>Subtotal</span><b id="sub2">₹0</b></div>
+          <div class="divider"></div>
+          <div class="line total"><span>Total</span><b id="tot2">₹0</b></div>
+          <div class="muted" style="margin-top:10px">Demo payment UI.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section data-view="success">
+      <div class="videoHero" style="min-height:auto">
+        <img class="vFallback" style="display:block" alt="Success background"
+             src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=1600">
+        <div class="vOverlay"></div>
+        <div class="vContent" style="grid-template-columns:1fr">
+          <div class="heroCard reveal">
+            <h1 class="heroTitle" style="font-size:34px">Order Confirmed</h1>
+            <div class="heroSub">Payment mode: <b id="paidMode">UPI</b></div>
+            <div class="heroBtns">
+              <button class="btn primary" onclick="go('shop')">Continue shopping</button>
+              <button class="btn ghost" onclick="go('home')">Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerIn">
+        <div class="fMuted">© <span id="year"></span> NOVA Mart</div>
+        <div class="fRight">
+          <a href="#home" onclick="go('home')">Home</a>
+          <a href="#shop" onclick="go('shop')">Shop</a>
+          <a href="#cart" onclick="go('cart')">Cart</a>
+          <a href="#checkout" onclick="go('checkout')">Checkout</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <button class="modalClose" id="modalClose">✕</button>
+      <div class="modalIn">
+        <div class="modalImg" id="modalImg"></div>
+        <div class="modalSide" id="modalSide"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glow Cursor -->
+  <div class="cursorAura" id="cursorAura"></div>
+  <div class="cursorRing" id="cursorRing"></div>
+  <div class="cursorDot" id="cursorDot"></div>
+
+  <script>
+    /* PRODUCTS */
+    const PRODUCTS = [
+      {id:"w1", name:"NOVA Chrono • Steel Watch", price:4999, category:"watch", badge:"Best Seller",
+       desc:"Minimal premium watch with clean dial and premium strap.",
+       img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1600"},
+      {id:"w2", name:"NOVA Pulse • Smart Watch", price:6999, category:"watch", badge:"New",
+       desc:"Modern smartwatch vibe with sleek premium body.",
+       img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=1600"},
+      {id:"a1", name:"NOVA Sonic • Headphones", price:8999, category:"audio", badge:"Top Rated",
+       desc:"Comfort fit, deep bass and clean design.",
+       img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=1600"},
+      {id:"b1", name:"NOVA Urban • Backpack", price:3499, category:"bag", badge:"Trending",
+       desc:"Clean silhouette, laptop-friendly and premium texture.",
+       img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=1600"},
+      {id:"x1", name:"NOVA Shade • Sunglasses", price:1999, category:"accessory", badge:"Classic",
+       desc:"Minimal frame, strong vibe. Clean & stylish.",
+       img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=1600"},
+      {id:"a2", name:"NOVA Boom • Mini Speaker", price:2999, category:"audio", badge:"Compact",
+       desc:"Small size, big sound. Premium matte look.",
+       img:"https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&q=80&w=1600"},
+    ];
+
+    const CART_KEY="nova_cart_single_v1";
+    const WISH_KEY="nova_wish_v2";
+
+    const qs=(s,p=document)=>p.querySelector(s);
+    const qsa=(s,p=document)=>Array.from(p.querySelectorAll(s));
+    const inr=(n)=>`₹${Number(n).toLocaleString("en-IN")}`;
+
+    function svgFallback(title="IMAGE"){
+      const safe=String(title).slice(0,18).toUpperCase();
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800">
+        <rect width="100%" height="100%" fill="#0b0c16"/>
+        <rect x="40" y="40" width="1120" height="720" rx="42" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.20)"/>
+        <text x="50%" y="50%" fill="rgba(255,255,255,.85)" font-family="Arial" font-size="66" text-anchor="middle">${safe}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+    function safeImg(src, alt){
+      const fb=svgFallback(alt||"IMAGE");
+      return `<img src="${src}" alt="${(alt||"").replace(/"/g,"&quot;")}" loading="lazy"
+              onerror="this.onerror=null;this.src='${fb}'">`;
+    }
+
+    const toastEl=qs("#toast"); let toastTimer=null;
+    function toast(m){ toastEl.textContent=m; toastEl.classList.add("show");
+      clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1200); }
+
+    /* Loader */
+    (function initLoader(){
+      const el = qs("#preloader");
+      window.addEventListener("load", ()=>{
+        setTimeout(()=>{
+          document.body.classList.add("ready");
+          el.style.opacity = "0";
+          el.style.transition = "opacity .35s ease";
+          setTimeout(()=>{ el.remove(); }, 380);
+        }, 1600);
+      });
+    })();
+
+    /* Reveal */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("show"); });
+    }, {threshold:0.12});
+    function watchReveal(){ qsa(".reveal").forEach(x=>io.observe(x)); }
+    watchReveal();
+
+    /* Card shine mouse position */
+    document.addEventListener("mousemove",(e)=>{
+      const card = e.target.closest(".card");
+      if(!card) return;
+      const r = card.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width) * 100;
+      const my = ((e.clientY - r.top) / r.height) * 100;
+      card.style.setProperty("--mx", mx + "%");
+      card.style.setProperty("--my", my + "%");
+    });
+
+    /* Wishlist */
+    function loadWish(){ try{return JSON.parse(localStorage.getItem(WISH_KEY))||[]}catch{return[]} }
+    function saveWish(list){ localStorage.setItem(WISH_KEY, JSON.stringify(list)); updateWishCount(); }
+    function updateWishCount(){
+      const el = qs("#wishCount");
+      if(el) el.textContent = String(loadWish().length);
+    }
+    function toggleWish(id){
+      const w = loadWish();
+      const i = w.indexOf(id);
+      let active=false;
+      if(i>=0){ w.splice(i,1); toast("Removed from wishlist"); active=false; }
+      else { w.push(id); toast("Saved to wishlist ♥"); active=true; }
+      saveWish(w);
+      return active;
+    }
+
+    /* Cart */
+    function loadCart(){ try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]} }
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCount(); updateTotalsUI(); }
+    function updateCount(){ qs("#cartCount").textContent = String(loadCart().reduce((s,i)=>s+(i.qty||0),0)); }
+    function addToCart(id, qty=1){
+      const c=loadCart(); const it=c.find(x=>x.id===id);
+      if(it) it.qty+=qty; else c.push({id, qty});
+      saveCart(c); toast("Added ✓");
+    }
+    function setQty(id, qty){
+      const c=loadCart(); const it=c.find(x=>x.id===id); if(!it) return;
+      it.qty=Math.max(1, Number(qty||1)); saveCart(c);
+    }
+    function removeItem(id){ saveCart(loadCart().filter(x=>x.id!==id)); toast("Removed"); renderCart(); }
+    function totals(){
+      const c=loadCart(); let subtotal=0, items=0;
+      c.forEach(it=>{ const p=PRODUCTS.find(x=>x.id===it.id); if(!p) return;
+        subtotal += p.price*it.qty; items += it.qty; });
+      return {subtotal,total:subtotal,items};
+    }
+
+    /* NAV */
+    function go(view){
+      qsa("section[data-view]").forEach(s=>s.classList.remove("show"));
+      qs(`section[data-view="${view}"]`).classList.add("show");
+      qsa("[data-tab]").forEach(a=>a.classList.toggle("active", a.dataset.tab===view));
+      if(view==="shop") renderShop();
+      if(view==="cart") renderCart();
+      if(view==="checkout") updateTotalsUI();
+      window.scrollTo({top:0,behavior:"smooth"});
+      setTimeout(watchReveal, 50);
+    }
+
+    /* Skeleton */
+    function renderSkeleton(gridId, count=6){
+      const g = qs("#"+gridId);
+      if(!g) return;
+      g.innerHTML = Array.from({length:count}).map(()=>`
+        <div class="skel reveal">
+          <div class="ph"></div>
+          <div class="lines">
+            <div class="ln md"></div>
+            <div class="ln sm"></div>
+          </div>
+        </div>`).join("");
+      watchReveal();
+    }
+
+    /* Product Card */
+    function productCard(p){
+      const wished = loadWish().includes(p.id);
+      return `
+        <article class="card reveal">
+          <a class="thumb" href="#quick" onclick="openQuick('${p.id}')">${safeImg(p.img,p.name)}</a>
+          <div class="meta">
+            <h3>${p.name}</h3>
+            <p>${p.badge} • ${p.category.toUpperCase()}</p>
+            <div class="priceRow">
+              <div class="money">${inr(p.price)}</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="heartBtn ${wished?"active":""}" data-wish="${p.id}">${wished?"♥":"♡"}</button>
+                <button class="smallBtn" onclick="addToCart('${p.id}',1)">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+    function bindWishButtons(root=document){
+      root.querySelectorAll("[data-wish]").forEach(btn=>{
+        btn.onclick = ()=>{
+          const id = btn.dataset.wish;
+          const ok = toggleWish(id);
+          btn.classList.toggle("active", ok);
+          btn.textContent = ok ? "♥" : "♡";
+        };
+      });
+    }
+
+    /* HOME + SHOP */
+    function renderHome(){
+      renderSkeleton("homeGrid", 3);
+      setTimeout(()=>{
+        const top=PRODUCTS.slice(0,3);
+        const g=qs("#homeGrid");
+        g.innerHTML = top.map(productCard).join("");
+        bindWishButtons(g);
+        watchReveal();
+      }, 230);
+    }
+    function renderShop(){
+      renderSkeleton("shopGrid", 6);
+      setTimeout(()=>{
+        const q=(qs("#q").value||"").trim().toLowerCase();
+        const cat=qs("#cat").value||"all";
+        const sort=qs("#sort").value||"featured";
+        let list=[...PRODUCTS];
+        if(cat!=="all") list=list.filter(p=>p.category===cat);
+        if(q) list=list.filter(p=>(p.name+" "+p.desc+" "+p.category).toLowerCase().includes(q));
+        if(sort==="low") list.sort((a,b)=>a.price-b.price);
+        if(sort==="high") list.sort((a,b)=>b.price-a.price);
+        if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+        const g=qs("#shopGrid");
+        g.innerHTML = list.map(productCard).join("");
+        bindWishButtons(g);
+        watchReveal();
+      }, 260);
+    }
+
+    /* PRODUCT PAGE */
+    function openProduct(id){
+      const p=PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+      qs("#productHolder").innerHTML = `
+        <div class="productGrid">
+          <div class="gallery reveal">${safeImg(p.img,p.name)}</div>
+          <div class="pPanel reveal">
+            <span class="badge">${p.badge}</span>
+            <div class="pTitle">${p.name}</div>
+            <div class="pDesc">${p.desc}</div>
+            <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+              <span class="chip">Brand: NOVA</span>
+              <span class="chip">Category: ${p.category.toUpperCase()}</span>
+              <span class="chip">Rate: ${inr(p.price)}</span>
+            </div>
+            <div class="bigPrice">${inr(p.price)} <span style="font-size:12px;color:rgba(255,255,255,.7);font-weight:900">Rate</span></div>
+            <div class="buyRow">
+              <div class="qty">
+                <button type="button" onclick="decQty()">-</button>
+                <input id="pqty" type="number" min="1" value="1">
+                <button type="button" onclick="incQty()">+</button>
+              </div>
+              <button class="btn primary" type="button" onclick="addProd('${p.id}')">Add to Cart</button>
+              <button class="btn ghost" type="button" onclick="go('cart')">Go to Cart</button>
+            </div>
+          </div>
+        </div>`;
+      go("product");
+      watchReveal();
+    }
+    function incQty(){ const i=qs("#pqty"); i.value=String(Math.max(1,Number(i.value||1)+1)); }
+    function decQty(){ const i=qs("#pqty"); i.value=String(Math.max(1,Number(i.value||1)-1)); }
+    function addProd(id){ const q=Math.max(1,Number(qs("#pqty").value||1)); addToCart(id,q); }
+
+    /* CART */
+    function renderCart(){
+      const c=loadCart(); const holder=qs("#cartList");
+      if(c.length===0){
+        holder.innerHTML = `
+          <div class="card reveal" style="padding:16px">
+            <h3>Your cart is empty</h3>
+            <div class="muted" style="margin-top:8px">Add items from shop.</div>
+            <div style="margin-top:12px"><button class="btn primary" onclick="go('shop')">Open shop</button></div>
+          </div>`;
+      } else {
+        holder.innerHTML = c.map(it=>{
+          const p=PRODUCTS.find(x=>x.id===it.id); if(!p) return "";
+          return `
+            <div class="cartItem reveal">
+              <div class="cImg">${safeImg(p.img,p.name)}</div>
+              <div>
+                <div class="cTitle">${p.name}</div>
+                <div class="cMeta">${p.badge} • ${inr(p.price)} each</div>
+                <div class="qty" style="margin-top:10px">
+                  <button type="button" onclick="setQty('${p.id}', ${it.qty-1}); renderCart()">-</button>
+                  <input type="number" min="1" value="${it.qty}" onchange="setQty('${p.id}', this.value); renderCart();">
+                  <button type="button" onclick="setQty('${p.id}', ${it.qty+1}); renderCart()">+</button>
+                </div>
+              </div>
+              <div class="cRight">
+                <div class="money">${inr(p.price*it.qty)}</div>
+                <button class="remove" type="button" onclick="removeItem('${p.id}')">Remove</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+      updateTotalsUI();
+      watchReveal();
+    }
+    function updateTotalsUI(){
+      const {subtotal,total,items}=totals();
+      qs("#sub").textContent=inr(subtotal);
+      qs("#tot").textContent=inr(total);
+      qs("#items2").textContent=String(items);
+      qs("#sub2").textContent=inr(subtotal);
+      qs("#tot2").textContent=inr(total);
+    }
+
+    /* PAYMENT */
+    function pickPay(btn){
+      qsa("#payGrid .payBrand").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      qs("#payMode").value = btn.dataset.pay || "UPI";
+      toast("Selected: " + qs("#payMode").value);
+    }
+    function payDemo(e){
+      e.preventDefault();
+      qs("#paidMode").textContent = qs("#payMode").value || "UPI";
+      localStorage.setItem(CART_KEY, JSON.stringify([]));
+      updateCount(); updateTotalsUI();
+      toast("Payment success (demo) ✓");
+      go("success");
+    }
+
+    /* QUICK VIEW */
+    const modal = qs("#modal");
+    const modalImg = qs("#modalImg");
+    const modalSide = qs("#modalSide");
+    qs("#modalClose").onclick = ()=> modal.classList.remove("show");
+    modal.onclick = (e)=>{ if(e.target===modal) modal.classList.remove("show"); };
+
+    function openQuick(id){
+      const p = PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+      modalImg.innerHTML = safeImg(p.img, p.name);
+
+      const wished = loadWish().includes(p.id);
+      modalSide.innerHTML = `
+        <span class="badge">${p.badge}</span>
+        <div class="pTitle" style="font-size:28px">${p.name}</div>
+        <div class="pDesc">${p.desc}</div>
+
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="chip">Brand: NOVA</span>
+          <span class="chip">Category: ${p.category.toUpperCase()}</span>
+          <span class="chip">Rate: ${inr(p.price)}</span>
+        </div>
+
+        <div class="bigPrice" style="margin-top:12px">${inr(p.price)}</div>
+
+        <div class="buyRow">
+          <div class="qty">
+            <button type="button" onclick="qvDec()">-</button>
+            <input id="qvQty" type="number" min="1" value="1">
+            <button type="button" onclick="qvInc()">+</button>
+          </div>
+          <button class="btn primary" type="button" onclick="qvAdd('${p.id}')">Add to Cart</button>
+          <button class="btn ghost" type="button" onclick="qvBuy('${p.id}')">Buy now</button>
+          <button class="heartBtn ${wished?"active":""}" id="qvWish">${wished?"♥":"♡"}</button>
+        </div>
+
+        <div class="muted" style="margin-top:10px">Quick View demo — looks like real ecommerce.</div>
+      `;
+
+      const qvWish = qs("#qvWish");
+      if(qvWish){
+        qvWish.onclick = ()=>{
+          const ok = toggleWish(p.id);
+          qvWish.classList.toggle("active", ok);
+          qvWish.textContent = ok ? "♥" : "♡";
+          qsa(`[data-wish="${p.id}"]`).forEach(b=>{
+            b.classList.toggle("active", ok);
+            b.textContent = ok ? "♥" : "♡";
+          });
+        };
+      }
+
+      modal.classList.add("show");
+    }
+    window.qvInc = ()=>{ const i=qs("#qvQty"); i.value=String(Math.max(1,Number(i.value||1)+1)); };
+    window.qvDec = ()=>{ const i=qs("#qvQty"); i.value=String(Math.max(1,Number(i.value||1)-1)); };
+    window.qvAdd = (id)=>{
+      const q=Math.max(1,Number(qs("#qvQty").value||1));
+      addToCart(id,q); toast("Added ✓");
+    };
+    window.qvBuy = (id)=>{
+      const q=Math.max(1,Number(qs("#qvQty").value||1));
+      addToCart(id,q);
+      modal.classList.remove("show");
+      go("checkout");
+      toast("Ready to pay (demo)");
+    };
+
+    /* HERO AUTO SLIDER */
+    window.__heroId = "w1";
+    let slideIndex = 0, slideFlip = false;
+
+    function setHeroFromProduct(p){
+      window.__heroId = p.id;
+      qs("#heroLine").textContent = `${p.name} • ${inr(p.price)} • ${p.badge}`;
+      qs("#slideBadge").textContent = p.badge;
+
+      const fb = qs("#heroFallback");
+      fb.src = p.img;
+      fb.onerror = ()=>{ fb.src = svgFallback(p.name); };
+    }
+    function startSlider(){
+      const a = qs("#slideA");
+      const b = qs("#slideB");
+      const p0 = PRODUCTS[0];
+      a.src = p0.img; a.onerror = ()=>{ a.src = svgFallback(p0.name); };
+      setHeroFromProduct(p0);
+
+      setInterval(()=>{
+        slideIndex = (slideIndex + 1) % PRODUCTS.length;
+        const p = PRODUCTS[slideIndex];
+        setHeroFromProduct(p);
+
+        const showEl = slideFlip ? a : b;
+        const hideEl = slideFlip ? b : a;
+
+        showEl.src = p.img;
+        showEl.onerror = ()=>{ showEl.src = svgFallback(p.name); };
+
+        showEl.classList.add("show");
+        hideEl.classList.remove("show");
+        slideFlip = !slideFlip;
+      }, 3200);
+    }
+
+    /* ===== VIDEO BACKUP + AUTO FALLBACK IMAGE ===== */
+    const VIDEO_PRIMARY = "https://cdn.coverr.co/videos/coverr-close-up-of-a-wristwatch-9996/1080p.mp4";
+    const VIDEO_BACKUP  = "https://cdn.coverr.co/videos/coverr-hands-in-the-air-9154/1080p.mp4";
+
+    function showFallback(){
+      const v = qs("#heroVideo");
+      const img = qs("#heroFallback");
+      v.style.display = "none";
+      img.style.display = "block";
+    }
+    function showVideo(){
+      const v = qs("#heroVideo");
+      const img = qs("#heroFallback");
+      img.style.display = "none";
+      v.style.display = "block";
+    }
+    async function tryPlay(videoEl){
+      try{
+        const p = videoEl.play();
+        if(p && typeof p.then === "function") await p;
+        return true;
+      }catch(e){
+        return false;
+      }
+    }
+    async function initHeroVideo(){
+      const v = qs("#heroVideo");
+      const img = qs("#heroFallback");
+
+      img.src = PRODUCTS[0].img;
+      img.onerror = ()=>{ img.src = svgFallback(PRODUCTS[0].name); };
+
+      v.muted = true; v.autoplay = true; v.loop = true; v.playsInline = true;
+
+      v.src = VIDEO_PRIMARY;
+      let ok = await tryPlay(v);
+
+      if(!ok){
+        v.src = VIDEO_BACKUP;
+        ok = await tryPlay(v);
+      }
+
+      if(!ok) showFallback(); else showVideo();
+
+      v.addEventListener("error", showFallback);
+
+      const unlock = async ()=>{
+        if(v.style.display === "none"){
+          showVideo();
+          let ok2 = await tryPlay(v);
+          if(!ok2){
+            v.src = VIDEO_BACKUP;
+            ok2 = await tryPlay(v);
+          }
+          if(!ok2) showFallback();
+        }
+        window.removeEventListener("pointerdown", unlock);
+        window.removeEventListener("keydown", unlock);
+      };
+      window.addEventListener("pointerdown", unlock, {once:true});
+      window.addEventListener("keydown", unlock, {once:true});
+    }
+
+    /* Glow Cursor */
+    const dot = qs("#cursorDot");
+    const ring = qs("#cursorRing");
+    const aura = qs("#cursorAura");
+    let mx=0,my=0, rx=0,ry=0, ax=0,ay=0, active=false;
+
+    window.addEventListener("mousemove",(e)=>{
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+"px"; dot.style.top=my+"px";
+      active=true;
+    });
+    function cursorLoop(){
+      if(active){
+        rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+        ax += (mx-ax)*0.07; ay += (my-ay)*0.07;
+        ring.style.left=rx+"px"; ring.style.top=ry+"px";
+        aura.style.left=ax+"px"; aura.style.top=ay+"px";
+      }
+      requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+    document.addEventListener("mousedown",()=>ring.classList.add("down"));
+    document.addEventListener("mouseup",()=>ring.classList.remove("down"));
+    const hoverSel="a,button,.btn,.smallBtn,.card,input,select,textarea";
+    document.addEventListener("mouseover",(e)=>{ if(e.target.closest(hoverSel)) ring.classList.add("hover"); });
+    document.addEventListener("mouseout",(e)=>{ if(e.target.closest(hoverSel)) ring.classList.remove("hover"); });
+
+    /* init */
+    qs("#q").addEventListener("input", renderShop);
+    qs("#cat").addEventListener("change", renderShop);
+    qs("#sort").addEventListener("change", renderShop);
+    qs("#year").textContent = new Date().getFullYear();
+
+    renderHome(); updateCount(); updateTotalsUI(); updateWishCount(); startSlider(); initHeroVideo();
+    setTimeout(watchReveal, 80);
+  </script>
+</body>
+</html>

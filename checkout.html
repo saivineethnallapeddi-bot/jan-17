@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NOVA Mart • Checkout</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body data-page="checkout">
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="grid"></div><div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap navIn">
+      <a class="brand" href="index.html"><span class="logo"></span> NOVA Mart</a>
+      <nav class="links">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="shop.html">Shop</a>
+        <a class="link" href="cart.html">Cart <span class="pillCount" data-cart-count>0</span></a>
+        <a class="link active" href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="sectionTop">
+      <div>
+        <h2>Checkout</h2>
+        <div class="muted">Payment UI looks real (demo)</div>
+      </div>
+      <a class="btn ghost" href="cart.html">← Back to cart</a>
+    </section>
+
+    <section class="checkoutGrid">
+      <!-- LEFT -->
+      <form class="card" style="padding:14px" data-checkout>
+        <h3 style="margin:0">Shipping</h3>
+
+        <label class="field"><span>Full name</span><input class="input" required></label>
+        <label class="field"><span>Phone</span><input class="input" required></label>
+        <label class="field"><span>Email</span><input class="input" type="email" required></label>
+        <label class="field"><span>Address</span><input class="input" required></label>
+
+        <h3 style="margin-top:14px">Payment method</h3>
+
+        <div class="payGrid">
+          <button type="button" class="payBrand active" data-demo-pay="UPI">
+            <div class="payRow">
+              <div class="payIcon upi">UPI</div>
+              <div class="payText"><b>UPI</b><span>GPay • PhonePe • Paytm</span></div>
+              <i>Best</i>
+            </div>
+          </button>
+
+          <button type="button" class="payBrand" data-demo-pay="Google Pay">
+            <div class="payRow">
+              <div class="payIcon gpay">GPay</div>
+              <div class="payText"><b>Google Pay</b><span>UPI / QR (Demo)</span></div>
+              <i>QR</i>
+            </div>
+          </button>
+
+          <button type="button" class="payBrand" data-demo-pay="PhonePe">
+            <div class="payRow">
+              <div class="payIcon phonepe">PP</div>
+              <div class="payText"><b>PhonePe</b><span>UPI Collect (Demo)</span></div>
+              <i>UPI</i>
+            </div>
+          </button>
+
+          <button type="button" class="payBrand" data-demo-pay="Card">
+            <div class="payRow">
+              <div class="payIconRow">
+                <span class="mini">VISA</span>
+                <span class="mini mc">MC</span>
+                <span class="mini rupay">RuPay</span>
+              </div>
+              <div class="payText"><b>Card</b><span>Visa • Mastercard • RuPay</span></div>
+              <i>Secure</i>
+            </div>
+          </button>
+
+          <button type="button" class="payBrand" data-demo-pay="PayPal">
+            <div class="payRow">
+              <div class="payIcon paypal">PP</div>
+              <div class="payText"><b>PayPal</b><span>International (Demo)</span></div>
+              <i>Global</i>
+            </div>
+          </button>
+
+          <button type="button" class="payBrand" data-demo-pay="Cash on Delivery">
+            <div class="payRow">
+              <div class="payIcon">COD</div>
+              <div class="payText"><b>Cash on Delivery</b><span>Pay at door (Demo)</span></div>
+              <i>Easy</i>
+            </div>
+          </button>
+        </div>
+
+        <div class="secureStrip">
+          <div class="ssLeft">
+            <div class="ssBadge">🔒 Secure</div>
+            <div class="ssText">
+              <b>Protected checkout</b>
+              <span>Demo UI only • real payment needs backend</span>
+            </div>
+          </div>
+          <div class="ssRight">
+            <span class="chip2">256-bit</span>
+            <span class="chip2">PCI-DSS</span>
+            <span class="chip2">Fraud Shield</span>
+          </div>
+        </div>
+
+        <input type="hidden" id="payMode" value="UPI">
+        <button class="btn primary" style="width:100%;margin-top:12px" type="submit">
+          Pay & Place order (Demo)
+        </button>
+      </form>
+
+      <!-- RIGHT -->
+      <aside class="card receiptSide">
+        <div class="rsTop">
+          <div>
+            <div class="rsTitle">Order summary</div>
+            <div class="muted">Auto totals from cart</div>
+          </div>
+          <div class="rsStamp">PAID*</div>
+        </div>
+
+        <div class="rsLines">
+          <div class="line"><span>Items</span><b data-items>0</b></div>
+          <div class="line"><span>Subtotal</span><b data-subtotal>₹0</b></div>
+          <div class="line"><span>Shipping</span><b>₹0</b></div>
+          <div class="divider"></div>
+          <div class="line total"><span>Total</span><b data-total>₹0</b></div>
+        </div>
+        <div class="muted" style="margin-top:12px">*Demo payment UI only.</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <div class="footerIn">
+        <div class="fMuted">© <span id="year"></span> NOVA Mart</div>
+        <div class="fRight">
+          <a href="shop.html">Shop</a>
+          <a href="cart.html">Cart</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const y=document.getElementById("year");
+    if(y) y.textContent = String(new Date().getFullYear());
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+

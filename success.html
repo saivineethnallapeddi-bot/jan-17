@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NOVA Mart • Success</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="success">
+
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="grid"></div><div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap navIn">
+      <a class="brand" href="index.html"><span class="logo"></span> NOVA Mart</a>
+
+      <nav class="links">
+        <a class="link" data-nav="home" href="index.html">Home</a>
+        <a class="link" data-nav="shop" href="shop.html">Shop</a>
+        <a class="link" data-nav="cart" href="cart.html">Cart</a>
+        <a class="link" data-nav="checkout" href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroIn">
+        <div>
+          <div class="pill">✅ Payment Success (Demo)</div>
+          <div class="hTitle" style="font-size:38px">Order confirmed</div>
+          <div class="hSub">Payment mode: <b id="paidMode">UPI</b></div>
+
+          <div class="hBtns">
+            <a class="btn primary" href="shop.html">Continue shopping</a>
+            <a class="btn ghost" href="index.html">Home</a>
+          </div>
+
+          <div class="muted" style="margin-top:10px;line-height:1.6">
+            Demo UI only. Real payment verification needs backend.
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0">Invoice (Demo)</h3>
+          <p class="muted" style="margin-top:8px;line-height:1.6">
+            Status: Confirmed<br>
+            Delivery: 2–3 days (demo)<br>
+            Support: support@novamart.demo
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerIn">
+        <div class="fMuted">© <span id="year"></span> NOVA Mart</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
